@@ -54,7 +54,7 @@ const removeFromWatchList = async (req, res) => {
         return res.status(404).json({ error: "watchlist item not found"})
     }
     if( watchlistItem.userId !== req.user.id){
-        return res.status(404).json({ error: "Not allowed to update thus watchlist item" })
+        return res.status(404).json({ error: "Not allowed to delet this watchlist item" })
 
     }
     await prisma.watchlistItem.delete({
@@ -64,4 +64,21 @@ const removeFromWatchList = async (req, res) => {
     res.status(200).json({ status: "success", message: "Movie removed from watchlist"  })
 }
 
-export { addToWatchList, removeFromWatchList }
+const updateWatchlistItem = async (req, res)=> {
+    const {status, rating, notes} = req.body
+
+    const watchlistItem = await prisma.watchlistItem.findUnique({
+        where: { id: req.params.id }
+    })
+
+    if(!watchlistItem){
+        return res.status(404).json({ error: "watchlist item not found"})
+    }
+    if( watchlistItem.userId !== req.user.id){
+        return res.status(404).json({ error: "Not allowed to update thus watchlist item" })
+
+    }
+
+}
+
+export { addToWatchList, removeFromWatchList, updateWatchlistItem }
